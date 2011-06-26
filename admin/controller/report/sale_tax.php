@@ -90,10 +90,9 @@ class ControllerReportSaleTax extends Controller {
 			$this->data['orders'][] = array(
 				'date_start' => date($this->language->get('date_format_short'), strtotime($result['date_start'])),
 				'date_end'   => date($this->language->get('date_format_short'), strtotime($result['date_end'])),
-				'orders'     => $result['orders'],
-				'products'   => $result['products'],
+				'title'      => $result['title'],
 				'tax'        => $this->currency->format($result['tax'], $this->config->get('config_currency')),
-				'total'      => $this->currency->format($result['total'], $this->config->get('config_currency'))
+				'orders'     => $result['orders']
 			);
 		}
 		 
@@ -104,10 +103,9 @@ class ControllerReportSaleTax extends Controller {
 
 		$this->data['column_date_start'] = $this->language->get('column_date_start');
 		$this->data['column_date_end'] = $this->language->get('column_date_end');
-    	$this->data['column_orders'] = $this->language->get('column_orders');
-		$this->data['column_products'] = $this->language->get('column_products');
+		$this->data['column_title'] = $this->language->get('column_title');
 		$this->data['column_tax'] = $this->language->get('column_tax');
-		$this->data['column_total'] = $this->language->get('column_total');
+		$this->data['column_orders'] = $this->language->get('column_orders');
 		
 		$this->data['entry_date_start'] = $this->language->get('entry_date_start');
 		$this->data['entry_date_end'] = $this->language->get('entry_date_end');
