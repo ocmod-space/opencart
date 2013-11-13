@@ -82,16 +82,16 @@ class ControllerReportCustomerActivity extends Controller {
 			'limit'             => 20
 		);
 		
-		$activity_total = $this->model_report_customer->getTotalCustomersActivity($data);
+		$activity_total = $this->model_report_customer->getTotalCustomerActivities($data);
 		
-		$results = $this->model_report_customer->getCustomersActivity($data);
+		$results = $this->model_report_customer->getCustomerActivities($data);
     	
 		foreach ($results as $result) {
       		$this->data['activities'][] = array(
 				'customer'   => $result['customer'],
-				'action'     => $result['action'],
+				'comment'    => $result['comment'],
 				'ip'         => $result['ip'],
-				'date_added' => date('d/m/Y H:i:s', strtotime($result['date_added']))
+				'date_added' => date($this->language->get('datetime_format'), strtotime($result['date_added']))
 			);
 		}	
 		
@@ -101,7 +101,7 @@ class ControllerReportCustomerActivity extends Controller {
 		$this->data['text_confirm'] = $this->language->get('text_confirm');
 		
 		$this->data['column_customer'] = $this->language->get('column_customer');
-		$this->data['column_action'] = $this->language->get('column_action');
+		$this->data['column_comment'] = $this->language->get('column_comment');
 		$this->data['column_ip'] = $this->language->get('column_ip');
 		$this->data['column_date_added'] = $this->language->get('column_date_added');
 		

@@ -4,7 +4,7 @@ $_['heading_title']     = 'Customer Activity Report';
 
 // Column
 $_['column_customer']   = 'Customer';
-$_['column_action']     = 'Action';
+$_['column_comment']    = 'Comment';
 $_['column_ip']         = 'IP';
 $_['column_date_added'] = 'Date Added';
 
