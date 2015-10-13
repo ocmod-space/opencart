@@ -2,7 +2,7 @@
 class Session {
 	public $data = array();
 
-	public function __construct() {
+	public function __construct($session_id = '',  $key = 'default') {
 		
 		
 		
@@ -36,7 +36,7 @@ class Session {
 	}
 
 	public function start($session_id = '',  $key = 'default') {
-		
+		/*
 			if (!session_id()) {
 			ini_set('session.use_only_cookies', 'Off');
 			ini_set('session.use_cookies', 'On');
@@ -58,7 +58,7 @@ class Session {
 		if (!isset($_SESSION[$key])) {
 			$_SESSION[$key] = array();
 		}	
-		
+		*/
 		
 		return session_start();
 	}
