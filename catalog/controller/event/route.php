@@ -2,8 +2,8 @@
 class ControllerEventRoute extends Controller {
 	public function index() {
 		// Route
-		if (isset($request->get['route'])) {
-			$route = $request->get['route'];
+		if (isset($this->request->get['route'])) {
+			$route = $this->request->get['route'];
 		} else {
 			$route = 'common/home';
 		}
@@ -14,19 +14,20 @@ class ControllerEventRoute extends Controller {
 		$route = str_replace('../', '', (string)$route);
 		
 		// Trigger the pre events
-		$result = $this->event->trigger('controller/' . $route . '/before', array(&$route, &$data));
+		$result = $this->event->trigger('controller/' . $route . '/before', array(&$route, $data));
 		
 		if (!is_null($result)) {
 			return $result;
 		}
 		
+		// We dont want to use the loader class as it would make an controller callable.
 		$action = new Action($route);
 		
 		// Any output needs to be another Action object. 
-		$output = $action->execute($registry, $data);
+		$output = $action->execute($this->registry);
 		
 		// Trigger the post events
-		$result = $this->event->trigger('controller/' . $route . '/after', array(&$route, &$output));
+		$result = $this->event->trigger('controller/' . $route . '/after', array(&$output));
 		
 		if (!is_null($result)) {
 			return $result;

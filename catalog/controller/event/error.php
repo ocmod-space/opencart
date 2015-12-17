@@ -1,5 +1,5 @@
 <?php
-class ControllerOverrideError extends Controller {
+class ControllerEventError extends Controller {
 	public function index() {
 		set_error_handler(array($this, 'handler'));	
 	}
