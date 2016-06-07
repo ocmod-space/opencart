@@ -36,7 +36,7 @@
               <div class="list-group-item">
                 <h4 class="list-group-item-heading"><?php echo $text_template; ?></h4>
               </div>
-              <div id="directory"></div>
+              <div id="path"></div>
             </div>
           </div>
           <div class="col-lg-9 col-md-9 col-sm-12">
@@ -91,7 +91,7 @@ $('select[name="store_id"]').on('change', function(e) {
 				}
 			}
 
-			$('#directory').html(html);
+			$('#path').html(html);
 		},
 		error: function(xhr, ajaxOptions, thrownError) {
 			alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
@@ -136,7 +136,7 @@ $('#directory').on('click', 'a.directory', function(e) {
 				html += '<a href="' + json['back']['path'] + '" class="list-group-item directory">' + json['back']['name'] + ' <i class="fa fa-arrow-right fa-fw pull-right"></i></a>';
 			}
 
-			$('#directory').html(html);
+			$('#path').html(html);
 		},
 		error: function(xhr, ajaxOptions, thrownError) {
 			alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
@@ -144,7 +144,7 @@ $('#directory').on('click', 'a.directory', function(e) {
 	});
 });
 
-$('#directory').on('click', 'a.file',function(e) {
+$('#path').on('click', 'a.file',function(e) {
 	e.preventDefault();
 
 	var node = this;
