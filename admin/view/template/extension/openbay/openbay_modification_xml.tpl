@@ -1,9 +1,9 @@
 <modification>
-	<name>OpenBay Pro menu</name>
-	<version>2.2</version>
+	<name>OpenBay Pro</name>
+	<version>2.3</version>
 	<link>www.openbaypro.com</link>
 	<author>EcommerceHQ</author>
-	<code>openbaypro_menu</code>
+	<code>openbaypro</code>
 
 	<file path="admin/controller/common/column_left.php">
 		<operation>
@@ -212,6 +212,61 @@
 				'children' => $openbay_menu
 			);
 		}
+		]]></add>
+		</operation>
+	</file>
+	<file path="admin/view/template/sale/order_info.tpl">
+		<operation>
+			<search><![CDATA[$footer;]]></search>
+			<add position="before"><![CDATA[
+<script type="text/javascript"><!--
+	function changeStatus(){
+		var status_id = $('select[name="order_status_id"]').val();
+
+		$('#openbay-info').remove();
+
+		$.ajax({
+			url: 'index.php?route=extension/openbay/getorderinfo&token=<?php echo $token; ?>&order_id=<?php echo $order_id; ?>&status_id=' + status_id,
+			dataType: 'html',
+			success: function(html) {
+				$('#history').after(html);
+			}
+		});
+	}
+
+	function addOrderInfo(){
+		var status_id = $('select[name="order_status_id"]').val();
+
+		$.ajax({
+			url: 'index.php?route=extension/openbay/addorderinfo&token=<?php echo $token; ?>&order_id=<?php echo $order_id; ?>&status_id=' + status_id,
+			type: 'post',
+			dataType: 'html',
+			data: $(".openbay-data").serialize()
+		});
+	}
+
+	$(document).ready(function() {
+		changeStatus();
+	});
+
+	$('select[name="order_status_id"]').change(function(){
+		changeStatus();
+	});
+//--></script>
+		]]></add>
+		</operation>
+		<operation>
+			<search><![CDATA[$('#button-history').on('click', function() {]]></search>
+			<add position="after"><![CDATA[
+	if (typeof verifyStatusChange == 'function'){
+		if (verifyStatusChange() == false){
+			return false;
+		} else{
+			addOrderInfo();
+		}
+	} else{
+		addOrderInfo();
+	}
 		]]></add>
 		</operation>
 	</file>
