@@ -31,7 +31,6 @@ class ModelInstallInstall extends Model {
 				}
 			}
 
-			$db->query("SET CHARACTER SET utf8mb4");
 
 			$db->query("DELETE FROM `" . $data['db_prefix'] . "user` WHERE user_id = '1'");
 
