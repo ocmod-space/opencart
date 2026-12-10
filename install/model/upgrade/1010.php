@@ -3,6 +3,13 @@ class ModelUpgrade1010 extends Model {
 	public function upgrade() {
 		$this->upgradeCharacterSetAndCollation();
 
+		// Remove obsolete ECB currency event
+		$this->db->query("DELETE FROM `" . DB_PREFIX . "event`
+			WHERE `code` = 'currency_ecb'
+			AND `trigger` = 'admin/model/localisation/currency/refresh/before'
+			AND `action` = 'extension/currency/ecb/eventModelLocalisationCurrencyRefreshBefore'");
+
+
 		// Increase shipping company field length if necessary
 		$query = $this->db->query("SHOW COLUMNS FROM `" . DB_PREFIX . "order` WHERE `Field` = 'shipping_company'");
 
