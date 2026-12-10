@@ -1,5 +1,4 @@
 <?php
-
 class ControllerCommonDashboard extends Controller {
 	public function index() {
 		$this->load->language('common/dashboard');
@@ -78,7 +77,7 @@ class ControllerCommonDashboard extends Controller {
 		}
 
 		if (!empty($column)) {
-			$data['rows'][] = $column;
+    			$data['rows'][] = $column;
 		}
 
 		if (DIR_STORAGE == DIR_SYSTEM . 'storage/') {
@@ -94,9 +93,8 @@ class ControllerCommonDashboard extends Controller {
 		// Run currency update
 		if ($this->config->get('config_currency_auto')) {
 			$config_currency_engine = $this->config->get('config_currency_engine');
-
 			if ($config_currency_engine) {
-				$this->load->controller('extension/currency/' . $config_currency_engine . '/currency');
+				$this->load->controller('extension/currency/'.$config_currency_engine.'/currency');
 			}
 		}
 

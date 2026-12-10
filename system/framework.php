@@ -1,5 +1,4 @@
 <?php
-
 // Registry
 $registry = new Registry();
 
@@ -15,7 +14,7 @@ $registry->set('log', $log);
 
 date_default_timezone_set($config->get('date_timezone'));
 
-set_error_handler(function ($code, $message, $file, $line) use ($log, $config) {
+set_error_handler(function($code, $message, $file, $line) use($log, $config) {
 	// error suppressed with @
 	if (!(error_reporting() & $code)) {
 		return false;
@@ -25,24 +24,21 @@ set_error_handler(function ($code, $message, $file, $line) use ($log, $config) {
 		case E_NOTICE:
 		case E_USER_NOTICE:
 			$error = 'Notice';
-
 			break;
-
 		case E_WARNING:
 		case E_USER_WARNING:
 			$error = 'Warning';
-
 			break;
-
 		case E_ERROR:
 		case E_USER_ERROR:
 			$error = 'Fatal Error';
-
 			break;
-
+		case E_DEPRECATED:
+		case E_USER_DEPRECATED:
+			$error = 'Deprecated';
+			break;
 		default:
 			$error = 'Unknown';
-
 			break;
 	}
 
@@ -63,7 +59,6 @@ $registry->set('event', $event);
 
 // Event Register
 if ($config->has('action_event')) {
-	// $log->write("framework: config->get('action_event') = '" . print_r($config->get('action_event'), true) . "'");
 	foreach ($config->get('action_event') as $key => $value) {
 		foreach ($value as $priority => $action) {
 			$event->register($key, new Action($action), $priority);

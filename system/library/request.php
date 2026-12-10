@@ -1,18 +1,15 @@
 <?php
-
 /**
  * @package		OpenCart
- *
  * @author		Daniel Kerr
  * @copyright	Copyright (c) 2005 - 2017, OpenCart, Ltd. (https://www.opencart.com/)
  * @license		https://opensource.org/licenses/GPL-3.0
- *
- * @see		https://www.opencart.com
- */
+ * @link		https://www.opencart.com
+*/
 
 /**
- * Request class.
- */
+* Request class
+*/
 class Request {
 	public $get = array();
 	public $post = array();
@@ -20,10 +17,10 @@ class Request {
 	public $cookie = array();
 	public $files = array();
 	public $server = array();
-
+	
 	/**
-	 * Constructor.
-	 */
+	 * Constructor
+ 	*/
 	public function __construct() {
 		$this->get = $this->clean($_GET);
 		$this->post = $this->clean($_POST);
@@ -32,30 +29,21 @@ class Request {
 		$this->files = $this->clean($_FILES);
 		$this->server = $this->clean($_SERVER);
 	}
-
+	
 	/**
-	 * @param mixed $data
-	 * @param bool  $trim
+     * 
+	 * @param	mixed	$data
 	 *
-	 * @return array
-	 */
-	public function clean($data, $trim = true) {
+     * @return	array
+     */
+	public function clean($data) {
 		if (is_array($data)) {
 			foreach ($data as $key => $value) {
 				unset($data[$key]);
-
-				if (($key == 'symbol_left' || $key == 'symbol_right') && is_string($value)) {
-					$data[$this->clean($key, false)] = $this->clean($value, false);
-				} else {
-					$data[$this->clean($key, $trim)] = $this->clean($value, $trim);
-				}
+				$data[$this->clean($key)] = $this->clean($value);
 			}
 		} else {
 			$data = trim(htmlspecialchars($data ?? '', ENT_COMPAT, 'UTF-8'));
-
-			if ($trim) {
-				$data = trim($data);
-			}
 		}
 
 		return $data;

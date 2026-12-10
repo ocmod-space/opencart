@@ -1,6 +1,6 @@
 <?php
 /**
- * Modifcation XML Documentation can be found here:.
+ * Modifcation XML Documentation can be found here:
  *
  * https://github.com/opencart/opencart/wiki/Modification-System
  */
@@ -134,10 +134,10 @@ class ControllerMarketplaceModification extends Controller {
 			$modification = array();
 
 			foreach ($xml as $xml) {
-				if (empty($xml)) {
+				if (empty($xml)){
 					continue;
 				}
-
+				
 				$dom = new DOMDocument('1.0', 'UTF-8');
 				$dom->preserveWhiteSpace = false;
 				$dom->loadXml($xml);
@@ -153,7 +153,10 @@ class ControllerMarketplaceModification extends Controller {
 					$recovery = $modification;
 				}
 
-				$files = $dom->getElementsByTagName('modification')->item(0)->getElementsByTagName('file');
+				if (!$modification_element = $dom->getElementsByTagName('modification')->item(0)) {
+					continue;
+				}
+				$files = $modification_element->getElementsByTagName('file');
 
 				foreach ($files as $file) {
 					$operations = $file->getElementsByTagName('operation');
@@ -177,7 +180,7 @@ class ControllerMarketplaceModification extends Controller {
 						}
 
 						if ($path) {
-							$files = glob($path, GLOB_BRACE);
+							$files = safe_glob($path, GLOB_BRACE);
 
 							if ($files) {
 								foreach ($files as $file) {
@@ -203,9 +206,11 @@ class ControllerMarketplaceModification extends Controller {
 
 										// Log
 										$log[] = PHP_EOL . 'FILE: ' . $key;
+
 									} else {
 										// Log
 										$log[] = PHP_EOL . 'FILE: (sub modification) ' . $key;
+									
 									}
 
 									foreach ($operations as $operation) {
@@ -228,12 +233,22 @@ class ControllerMarketplaceModification extends Controller {
 
 										$status = false;
 
+										if (!$search_element = $operation->getElementsByTagName('search')->item(0)) {
+											// There is no search element
+											continue;
+										}
+
+										if (!$add_element = $operation->getElementsByTagName('add')->item(0)) {
+											// There is no add element
+											continue;
+										}
+
 										// Search and replace
-										if ($operation->getElementsByTagName('search')->item(0)->getAttribute('regex') != 'true') {
+										if ($search_element->getAttribute('regex') != 'true') {
 											// Search
-											$search = $operation->getElementsByTagName('search')->item(0)->textContent;
-											$trim = $operation->getElementsByTagName('search')->item(0)->getAttribute('trim');
-											$index = $operation->getElementsByTagName('search')->item(0)->getAttribute('index');
+											$search = $search_element->textContent;
+											$trim = $search_element->getAttribute('trim');
+											$index = $search_element->getAttribute('index');
 
 											// Trim line if no trim attribute is set or is set to true.
 											if (!$trim || $trim == 'true') {
@@ -241,10 +256,10 @@ class ControllerMarketplaceModification extends Controller {
 											}
 
 											// Add
-											$add = $operation->getElementsByTagName('add')->item(0)->textContent;
-											$trim = $operation->getElementsByTagName('add')->item(0)->getAttribute('trim');
-											$position = $operation->getElementsByTagName('add')->item(0)->getAttribute('position');
-											$offset = $operation->getElementsByTagName('add')->item(0)->getAttribute('offset');
+											$add = $add_element->textContent;
+											$trim = $add_element->getAttribute('trim');
+											$position = $add_element->getAttribute('position');
+											$offset = $add_element->getAttribute('offset');
 
 											if ($offset == '') {
 												$offset = 0;
@@ -302,25 +317,20 @@ class ControllerMarketplaceModification extends Controller {
 															} else {
 																array_splice($lines, $line_id, $offset + 1, array(str_replace($search, $add, $line)));
 															}
-
 															break;
-
 														case 'before':
 															$new_lines = explode("\n", $add);
 
 															array_splice($lines, $line_id - $offset, 0, $new_lines);
 
 															$line_id += count($new_lines);
-
 															break;
-
 														case 'after':
 															$new_lines = explode("\n", $add);
 
 															array_splice($lines, ($line_id + 1) + $offset, 0, $new_lines);
 
 															$line_id += count($new_lines);
-
 															break;
 													}
 
@@ -333,9 +343,9 @@ class ControllerMarketplaceModification extends Controller {
 
 											$modification[$key] = implode("\n", $lines);
 										} else {
-											$search = trim($operation->getElementsByTagName('search')->item(0)->textContent);
-											$limit = $operation->getElementsByTagName('search')->item(0)->getAttribute('limit');
-											$replace = trim($operation->getElementsByTagName('add')->item(0)->textContent);
+											$search = trim($search_element->textContent);
+											$limit = $search_element->getAttribute('limit');
+											$replace = trim($add_element->textContent);
 
 											// Limit
 											if (!$limit) {
@@ -372,21 +382,18 @@ class ControllerMarketplaceModification extends Controller {
 												$modification = $recovery;
 												// Log
 												$log[] = 'NOT FOUND - ABORTING!';
-
 												break 5;
 											}
 											// Skip current operation or break
 											elseif ($error == 'skip') {
 												// Log
 												$log[] = 'NOT FOUND - OPERATION SKIPPED!';
-
 												continue;
 											}
 											// Break current operations
 											else {
 												// Log
 												$log[] = 'NOT FOUND - OPERATIONS ABORTED!';
-
 												break;
 											}
 										}
@@ -588,11 +595,11 @@ class ControllerMarketplaceModification extends Controller {
 
 	public function clearlog() {
 		$this->load->language('marketplace/modification');
-
+		
 		$this->document->setTitle($this->language->get('heading_title'));
 
 		$this->load->model('setting/modification');
-
+		
 		if ($this->validate()) {
 			$handle = fopen(DIR_LOGS . 'ocmod.log', 'w+');
 

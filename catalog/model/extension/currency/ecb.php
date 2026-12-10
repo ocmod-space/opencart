@@ -1,6 +1,6 @@
 <?php
-
 class ModelExtensionCurrencyEcb extends Model {
+
 	public function editValueByCode($code, $value) {
 		$this->db->query("UPDATE `" . DB_PREFIX . "currency` SET `value` = '" . (float)$value . "', `date_modified` = NOW() WHERE `code` = '" . $this->db->escape((string)$code) . "'");
 		$this->cache->delete('currency');
@@ -18,15 +18,19 @@ class ModelExtensionCurrencyEcb extends Model {
 
 		$response = curl_exec($curl);
 
-		curl_close($curl);
+		if (version_compare(phpversion(), '8.0.', '>=')) {
+			unset($curl);
+		} else {
+			curl_close($curl);
+		}
 
 		if ($response) {
-			$dom = new DOMDocument('1.0', 'UTF-8');
+			$dom = new \DOMDocument('1.0', 'UTF-8');
 			$dom->loadXml($response);
 
 			$cube = $dom->getElementsByTagName('Cube')->item(0);
 
-			$currencies = array();
+			$currencies = [];
 
 			$currencies['EUR'] = 1.0000;
 

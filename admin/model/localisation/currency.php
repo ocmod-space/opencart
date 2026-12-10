@@ -1,5 +1,4 @@
 <?php
-
 class ModelLocalisationCurrency extends Model {
 	public function addCurrency($data) {
 		$this->db->query("INSERT INTO " . DB_PREFIX . "currency SET title = '" . $this->db->escape($data['title']) . "', code = '" . $this->db->escape($data['code']) . "', symbol_left = '" . $this->db->escape($data['symbol_left']) . "', symbol_right = '" . $this->db->escape($data['symbol_right']) . "', decimal_place = '" . $this->db->escape($data['decimal_place']) . "', value = '" . $this->db->escape($data['value']) . "', status = '" . (int)$data['status'] . "', date_modified = NOW()");
@@ -11,7 +10,7 @@ class ModelLocalisationCurrency extends Model {
 		}
 
 		$this->cache->delete('currency');
-
+		
 		return $currency_id;
 	}
 
@@ -102,10 +101,9 @@ class ModelLocalisationCurrency extends Model {
 
 	public function refresh() {
 		$config_currency_engine = $this->config->get('config_currency_engine');
-
 		if ($config_currency_engine) {
-			$this->load->model('extension/currency/' . $config_currency_engine);
-			$this->{'model_extension_currency_' . $config_currency_engine}->refresh();
+			$this->load->model('extension/currency/'.$config_currency_engine);
+			$this->{'model_extension_currency_'.$config_currency_engine}->refresh();
 		}
 	}
 

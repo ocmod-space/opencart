@@ -1,6 +1,6 @@
 <?php
-
 class ControllerExtensionCurrencyEcb extends Controller {
+
 	public function refresh() {
 		// This function can be called as a CRON task
 
@@ -30,3 +30,4 @@ class ControllerExtensionCurrencyEcb extends Controller {
 		return true;
 	}
 }
+

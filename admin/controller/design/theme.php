@@ -1,5 +1,4 @@
 <?php
-
 class ControllerDesignTheme extends Controller {
 	public function index() {
 		$this->load->language('design/theme');
@@ -81,7 +80,7 @@ class ControllerDesignTheme extends Controller {
 		$pagination = new Pagination();
 		$pagination->total = $history_total;
 		$pagination->page = $page;
-		$pagination->limit = $pagination->limit = $this->config->get('config_limit_admin');
+		$pagination->limit = $this->config->get('config_limit_admin');
 		$pagination->url = $this->url->link('design/theme/history', 'user_token=' . $this->session->data['user_token'] . '&page={page}', true);
 
 		$data['pagination'] = $pagination->render();
@@ -121,11 +120,11 @@ class ControllerDesignTheme extends Controller {
 			$path_data = array();
 
 			// We grab the files from the default theme directory first as the custom themes drops back to the default theme if selected theme files can not be found.
-			$files = glob(rtrim(DIR_CATALOG . 'view/theme/{default,' . $theme . '}/template/' . $path, '/') . '/*', GLOB_BRACE);
+			$files = safe_glob(rtrim(DIR_CATALOG . 'view/theme/{default,' . $theme . '}/template/' . $path, '/') . '/*', GLOB_BRACE);
 
 			if ($files) {
-				foreach ($files as $file) {
-					if (!in_array(basename($file), $path_data)) {
+				foreach($files as $file) {
+					if (!in_array(basename($file), $path_data))  {
 						if (is_dir($file)) {
 							$json['directory'][] = array(
 								'name' => basename($file),

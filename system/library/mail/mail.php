@@ -1,7 +1,5 @@
 <?php
-
 namespace Mail;
-
 class Mail extends \stdClass {
 	public function send() {
 		if (is_array($this->to)) {
@@ -18,27 +16,27 @@ class Mail extends \stdClass {
 
 		$boundary = '----=_NextPart_' . md5(time());
 
-		$header = 'MIME-Version: 1.0' . $eol;
+		$header  = 'MIME-Version: 1.0' . $eol;
 		$header .= 'Date: ' . date('D, d M Y H:i:s O') . $eol;
 		$header .= 'From: =?UTF-8?B?' . base64_encode($this->sender) . '?= <' . $this->from . '>' . $eol;
-
+		
 		if (!$this->reply_to) {
 			$header .= 'Reply-To: =?UTF-8?B?' . base64_encode($this->sender) . '?= <' . $this->from . '>' . $eol;
 		} else {
 			$header .= 'Reply-To: =?UTF-8?B?' . base64_encode($this->reply_to) . '?= <' . $this->reply_to . '>' . $eol;
 		}
-
+		
 		$header .= 'Return-Path: ' . $this->from . $eol;
 		$header .= 'X-Mailer: PHP/' . phpversion() . $eol;
 		$header .= 'Content-Type: multipart/mixed; boundary="' . $boundary . '"' . $eol . $eol;
 
 		if (!$this->html) {
-			$message = '--' . $boundary . $eol;
+			$message  = '--' . $boundary . $eol;
 			$message .= 'Content-Type: text/plain; charset="utf-8"' . $eol;
 			$message .= 'Content-Transfer-Encoding: base64' . $eol . $eol;
 			$message .= chunk_split(base64_encode($this->text)) . $eol;
 		} else {
-			$message = '--' . $boundary . $eol;
+			$message  = '--' . $boundary . $eol;
 			$message .= 'Content-Type: multipart/alternative; boundary="' . $boundary . '_alt"' . $eol . $eol;
 			$message .= '--' . $boundary . '_alt' . $eol;
 			$message .= 'Content-Type: text/plain; charset="utf-8"' . $eol;
@@ -79,10 +77,8 @@ class Mail extends \stdClass {
 
 		ini_set('sendmail_from', $this->from);
 
-		if ($this->parameter) {
-			mail($to, '=?UTF-8?B?' . base64_encode($this->subject) . '?=', $message, $header, $this->parameter);
-		} else {
-			mail($to, '=?UTF-8?B?' . base64_encode($this->subject) . '?=', $message, $header);
-		}
+		$extraParam = !empty($this->parameter) ? (string)$this->parameter : '';
+
+		mail($to, '=?UTF-8?B?' . base64_encode($this->subject) . '?=', $message, $header, $extraParam);
 	}
 }

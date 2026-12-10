@@ -1,9 +1,8 @@
 <?php
-
 class ModelUserUserGroup extends Model {
 	public function addUserGroup($data) {
 		$this->db->query("INSERT INTO " . DB_PREFIX . "user_group SET name = '" . $this->db->escape($data['name']) . "', permission = '" . (isset($data['permission']) ? $this->db->escape(json_encode($data['permission'])) : '') . "'");
-
+	
 		return $this->db->getLastId();
 	}
 
@@ -18,10 +17,12 @@ class ModelUserUserGroup extends Model {
 	public function getUserGroup($user_group_id) {
 		$query = $this->db->query("SELECT DISTINCT * FROM " . DB_PREFIX . "user_group WHERE user_group_id = '" . (int)$user_group_id . "'");
 
-		return array(
+		$user_group = array(
 			'name'       => $query->row['name'],
 			'permission' => json_decode($query->row['permission'], true)
 		);
+
+		return $user_group;
 	}
 
 	public function getUserGroups($data = array()) {
@@ -82,13 +83,13 @@ class ModelUserUserGroup extends Model {
 		}
 	}
 
-	public function removePermissions(string $route): void {
+	public function removePermissions( string $route ): void {
 		$user_groups = $this->getUserGroups();
 		foreach ($user_groups as $user_group) {
 			$user_group_id = $user_group['user_group_id'];
 			$permission = $user_group['permission'];
 			if (!empty($permission)) {
-				$permission = json_decode($permission, true);
+				$permission = json_decode($permission,true);
 				if (!empty($permission['access'])) {
 					$this->removePermission($user_group_id, 'access', $route);
 				}

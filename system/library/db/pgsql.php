@@ -1,7 +1,5 @@
 <?php
-
 namespace DB;
-
 class PgSQL {
 	private $connection;
 
@@ -29,7 +27,7 @@ class PgSQL {
 			throw new \Exception('Error: ' . pg_result_error($resource) . '<br/>' . $sql);
 		}
 
-		$data = array();
+		$data = [];
 
 		while ($result = pg_fetch_assoc($resource)) {
 			$data[] = $result;
@@ -38,7 +36,7 @@ class PgSQL {
 		pg_free_result($resource);
 
 		$query = new \stdClass();
-		$query->row = $data[0] ?? array();
+		$query->row = $data[0] ?? [];
 		$query->rows = $data;
 		$query->num_rows = count($data);
 

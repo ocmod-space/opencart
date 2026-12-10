@@ -1,5 +1,4 @@
 <?php
-
 class ControllerMarketplaceExtension extends Controller {
 	private $error = array();
 
@@ -27,27 +26,27 @@ class ControllerMarketplaceExtension extends Controller {
 		} else {
 			$data['type'] = '';
 		}
-
+		
 		$data['categories'] = array();
-
-		$files = glob(DIR_APPLICATION . 'controller/extension/extension/*.php', GLOB_BRACE);
-
+		
+		$files = safe_glob(DIR_APPLICATION . 'controller/extension/extension/*.php', GLOB_BRACE);
+		
 		foreach ($files as $file) {
 			$extension = basename($file, '.php');
 
-			if ($extension == 'promotion') {
+			if ($extension=='promotion') {
 				continue;
 			}
 
 			// Compatibility code for old extension folders
 			$this->load->language('extension/extension/' . $extension, 'extension');
-
+		
 			if ($this->user->hasPermission('access', 'extension/extension/' . $extension)) {
-				$files = glob(DIR_APPLICATION . 'controller/extension/' . $extension . '/*.php', GLOB_BRACE);
-
+				$files = safe_glob(DIR_APPLICATION . 'controller/extension/' . $extension . '/*.php', GLOB_BRACE);
+		
 				$data['categories'][] = array(
 					'code' => $extension,
-					'text' => $this->language->get('extension')->get('heading_title') . ' (' . count($files) . ')',
+					'text' => $this->language->get('extension')->get('heading_title') . ' (' . count($files) .')',
 					'href' => $this->url->link('extension/extension/' . $extension, 'user_token=' . $this->session->data['user_token'], true)
 				);
 			}

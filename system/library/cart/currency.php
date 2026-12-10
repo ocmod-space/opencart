@@ -1,7 +1,5 @@
 <?php
-
 namespace Cart;
-
 class Currency {
 	private $db;
 	private $language;
@@ -39,9 +37,9 @@ class Currency {
 		}
 
 		$amount = $value ? (float)$number * $value : (float)$number;
-
+		
 		$amount = round($amount, (int)$decimal_place);
-
+		
 		if (!$format) {
 			return $amount;
 		}
@@ -50,7 +48,6 @@ class Currency {
 
 		if ($symbol_left) {
 			$string .= $symbol_left;
-
 			if ($this->symbol_left_space) {
 				$string .= ' ';
 			}
@@ -62,7 +59,6 @@ class Currency {
 			if ($this->symbol_right_space) {
 				$string .= ' ';
 			}
-
 			$string .= $symbol_right;
 		}
 
@@ -84,7 +80,7 @@ class Currency {
 
 		return $value * ($to / $from);
 	}
-
+	
 	public function getId($currency) {
 		if (isset($this->currencies[$currency])) {
 			return $this->currencies[$currency]['currency_id'];

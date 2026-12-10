@@ -1,14 +1,12 @@
 <?php
-
 namespace Template;
-
 final class Twig {
 	private $data = array();
 
 	public function set($key, $value) {
 		$this->data[$key] = $value;
 	}
-
+	
 	public function render($filename, $code = '') {
 		if (!$code) {
 			$file = DIR_TEMPLATE . $filename . '.twig';
@@ -17,7 +15,6 @@ final class Twig {
 				$code = file_get_contents($file);
 			} else {
 				throw new \Exception('Error: Could not load template ' . $file . '!');
-
 				exit();
 			}
 		}
@@ -37,12 +34,8 @@ final class Twig {
 
 			return $twig->render($filename . '.twig', $this->data);
 		} catch (\Exception $e) {
-			print_r('Error: Could not load template ' . $filename . '!<br /><br />');
-			print_r('<pre>');
-			trigger_error($e);
-			print_r('</pre>');
-
+			trigger_error('Error: Could not load template ' . $filename . '! ' . $e->getMessage());
 			exit();
-		}
-	}
+		}	
+	}	
 }

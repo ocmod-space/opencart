@@ -1,5 +1,4 @@
 <?php
-
 class ControllerExtensionFeedGoogleBase extends Controller {
 	private $error = array();
 
@@ -146,10 +145,10 @@ class ControllerExtensionFeedGoogleBase extends Controller {
 
 		$limit = 10;
 		$filter_data = array(
-			'start' => ($page - 1) * $limit,
-			'limit' => $limit
+			'start'       => ($page - 1) * $limit,
+			'limit'       => $limit
 		);
-
+		
 		$this->load->model('extension/feed/google_base');
 		$results = $this->model_extension_feed_google_base->getCategories($filter_data);
 

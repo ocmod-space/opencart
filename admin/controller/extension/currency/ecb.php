@@ -1,6 +1,6 @@
 <?php
-
 class ControllerExtensionCurrencyEcb extends Controller {
+
 	private $error = array();
 
 	public function index() {
@@ -50,10 +50,10 @@ class ControllerExtensionCurrencyEcb extends Controller {
 		$data['refresh'] = $this->url->link('localisation/currency', 'user_token=' . $this->session->data['user_token'], true);
 
 		$data['text_edit'] = $this->language->get('text_edit');
-		$data['text_edit'] = str_replace('%1', $this->url->link('localisation/currency', 'user_token=' . $this->session->data['user_token'], true), $data['text_edit']);
-		$data['text_edit'] = str_replace('%2', $this->url->link('setting/store', 'user_token=' . $this->session->data['user_token'], true), $data['text_edit']);
+		$data['text_edit'] = str_replace('%1',$this->url->link('localisation/currency', 'user_token=' . $this->session->data['user_token'], true), $data['text_edit']);
+		$data['text_edit'] = str_replace('%2',$this->url->link('setting/store', 'user_token=' . $this->session->data['user_token'], true), $data['text_edit']);
 
-		$data['currency_ecb_cron'] = 'wget -q &quot;' . HTTPS_CATALOG . 'index.php?route=extension/currency/ecb/refresh&quot;';
+		$data['currency_ecb_cron'] = 'curl -s &quot;' . HTTPS_CATALOG . 'index.php?route=extension/currency/ecb/refresh&quot;';
 
 		if (isset($this->request->post['currency_ecb_ip'])) {
 			$data['currency_ecb_ip'] = $this->request->post['currency_ecb_ip'];
@@ -74,11 +74,12 @@ class ControllerExtensionCurrencyEcb extends Controller {
 		$this->response->setOutput($this->load->view('extension/currency/ecb', $data));
 	}
 
+
 	protected function validate() {
 		if (!$this->user->hasPermission('modify', 'extension/currency/ecb')) {
 			$this->error['warning'] = $this->language->get('error_permission');
 		} else {
-			if (!empty($this->request->post['currency_ecb_status'])) {
+			if (!empty($this->request->post['currency_ecb_status'])) { 
 				$this->load->model('localisation/currency');
 				$euro_currency = $this->model_localisation_currency->getCurrencyByCode('EUR');
 				if (empty($euro_currency)) {
@@ -86,37 +87,26 @@ class ControllerExtensionCurrencyEcb extends Controller {
 				}
 			}
 			if (!empty($this->request->post['currency_ecb_ip'])) {
-				if (!filter_var($this->request->post['currency_ecb_ip'], FILTER_VALIDATE_IP)) {
+				if (!filter_var($this->request->post['currency_ecb_ip'],FILTER_VALIDATE_IP)) {
 					$this->error['ip'] = $this->language->get('error_ip');
 				}
 			}
 		}
-
 		return !$this->error;
 	}
 
-	public function install() {
-		// add event handlers
-		$this->load->model('setting/event');
-		$code = 'currency_ecb';
-		$app = 'admin/';
 
-		$trigger = 'model/localisation/currency/refresh/before';
-		$route = 'extension/currency/ecb/eventModelLocalisationCurrencyRefreshBefore';
-		$this->model_setting_event->addEvent($code, $app . $trigger, $route);
+	public function install() {
 	}
+
 
 	public function uninstall() {
-		// remove event handlers
-		$this->load->model('setting/event');
-		$code = 'currency_ecb';
-		$this->model_setting_event->deleteEventByCode($code);
 	}
+
 
 	public function currency() {
 		$this->load->model('extension/currency/ecb');
 		$this->model_extension_currency_ecb->refresh();
-
 		return null;
 	}
 }

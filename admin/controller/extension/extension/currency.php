@@ -1,5 +1,4 @@
 <?php
-
 class ControllerExtensionExtensionCurrency extends Controller {
 	private $error = array();
 
@@ -49,7 +48,7 @@ class ControllerExtensionExtensionCurrency extends Controller {
 
 			$this->session->data['success'] = $this->language->get('text_success');
 		}
-
+		
 		$this->getList();
 	}
 
@@ -79,7 +78,7 @@ class ControllerExtensionExtensionCurrency extends Controller {
 		}
 
 		$data['extensions'] = array();
-
+		
 		// Compatibility code for old extension folders
 		$files = glob(DIR_APPLICATION . 'controller/extension/currency/*.php');
 

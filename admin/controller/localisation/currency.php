@@ -1,5 +1,4 @@
 <?php
-
 class ControllerLocalisationCurrency extends Controller {
 	private $error = array();
 
@@ -216,7 +215,7 @@ class ControllerLocalisationCurrency extends Controller {
 
 		if (isset($this->error['warning'])) {
 			$data['error_warning'] = $this->error['warning'];
-		} elseif (isset($this->error['currency_engine'])) {
+		} else if (isset($this->error['currency_engine'])) {
 			$data['error_warning'] = $this->error['currency_engine'];
 		} else {
 			$data['error_warning'] = '';
@@ -463,7 +462,7 @@ class ControllerLocalisationCurrency extends Controller {
 
 		if (!$config_currency_engine) {
 			$this->error['currency_engine'] = $this->language->get('error_currency_engine');
-		} elseif (!$this->config->get('currency_' . $config_currency_engine . '_status')) {
+		} else if (!$this->config->get('currency_'.$config_currency_engine.'_status')) {
 			$this->error['currency_engine'] = $this->language->get('error_currency_engine');
 		}
 

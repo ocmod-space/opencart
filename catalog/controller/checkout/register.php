@@ -1,9 +1,8 @@
 <?php
-
 class ControllerCheckoutRegister extends Controller {
 	public function index() {
 		$this->load->language('checkout/checkout');
-
+		
 		$data['entry_newsletter'] = sprintf($this->language->get('entry_newsletter'), $this->config->get('config_name'));
 
 		$data['customer_groups'] = array();
@@ -71,7 +70,7 @@ class ControllerCheckoutRegister extends Controller {
 		}
 
 		$data['shipping_required'] = $this->cart->hasShipping();
-
+		
 		$this->response->setOutput($this->load->view('checkout/register', $data));
 	}
 
@@ -187,7 +186,7 @@ class ControllerCheckoutRegister extends Controller {
 			$custom_fields = $this->model_account_custom_field->getCustomFields($customer_group_id);
 
 			foreach ($custom_fields as $custom_field) {
-				if ($custom_field['location'] == 'affiliate') {
+				if($custom_field['location'] == 'affiliate') {
 					continue;
 				}
 
@@ -213,12 +212,12 @@ class ControllerCheckoutRegister extends Controller {
 
 			// Default Payment Address
 			$this->load->model('account/address');
-
+				
 			$address_id = $this->model_account_address->addAddress($customer_id, $this->request->post);
-
+			
 			// Set the address as default
 			$this->model_account_customer->editAddressId($customer_id, $address_id);
-
+			
 			// Clear any previous login attempts for unregistered accounts.
 			$this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
 

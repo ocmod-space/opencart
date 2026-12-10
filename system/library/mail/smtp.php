@@ -1,7 +1,5 @@
 <?php
-
 namespace Mail;
-
 class Smtp extends \stdClass {
 	public $smtp_hostname;
 	public $smtp_username;
@@ -32,7 +30,7 @@ class Smtp extends \stdClass {
 			$header .= 'Reply-To: =?UTF-8?B?' . base64_encode($this->reply_to) . '?= <' . $this->reply_to . '>' . PHP_EOL;
 		}
 
-		$header .= 'Message-ID: <' . base_convert(str_replace(array('.', ' '), '', microtime()), 10, 36) . '.' . base_convert(bin2hex(openssl_random_pseudo_bytes(8)), 16, 36) . substr($this->option['from'], strrpos($this->option['from'], '@')) . '>' . PHP_EOL;
+		$header .= 'Message-ID: <' . base_convert(str_replace(['.', ' '], '', microtime()), 10, 36) . '.' . base_convert(bin2hex(openssl_random_pseudo_bytes(8)), 16, 36) . substr($this->from, strrpos($this->from, '@')) . '>' . PHP_EOL;
 		$header .= 'Return-Path: ' . $this->from . PHP_EOL;
 		$header .= 'X-Mailer: PHP/' . phpversion() . PHP_EOL;
 		$header .= 'Content-Type: multipart/mixed; boundary="' . $boundary . '"' . PHP_EOL . PHP_EOL;
@@ -94,7 +92,7 @@ class Smtp extends \stdClass {
 			throw new \Exception('Error: ' . $errstr . ' (' . $errno . ')');
 		} else {
 			if (substr(PHP_OS, 0, 3) != 'WIN') {
-				socket_set_timeout($handle, $this->smtp_timeout, 0);
+				stream_set_timeout($handle, $this->smtp_timeout, 0);
 			}
 
 			while ($line = fgets($handle, 515)) {
@@ -115,7 +113,7 @@ class Smtp extends \stdClass {
 					$reply = '';
 
 					continue;
-				} elseif (substr($line, 3, 1) == ' ') {
+				} else if (substr($line, 3, 1) == ' ') {
 					break;
 				}
 			}
@@ -150,6 +148,7 @@ class Smtp extends \stdClass {
 				fputs($handle, base64_encode($this->smtp_password) . "\r\n");
 
 				$this->handleReply($handle, 235, 'Error: Password not accepted from server!');
+
 			} else {
 				fputs($handle, 'HELO ' . getenv('SERVER_NAME') . "\r\n");
 
@@ -192,14 +191,12 @@ class Smtp extends \stdClass {
 			$message = str_replace("\r\n", "\n", $header . $message);
 			$message = str_replace("\r", "\n", $message);
 
-			// $length = (mb_detect_encoding($message, mb_detect_order(), true) == 'ASCII') ? 998 : 249;
-
 			$lines = explode("\n", $message);
 
 			foreach ($lines as $line) {
 				// $results = str_split($line, $length);
 				// see https://php.watch/versions/8.2/str_split-empty-string-empty-array
-				$results = ($line === '') ? array('') : str_split($line, 998);
+				$results = ($line === '') ? [''] : str_split($line, 998);
 
 				foreach ($results as $result) {
 					fputs($handle, $result . "\r\n");

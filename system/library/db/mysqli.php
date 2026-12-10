@@ -1,7 +1,5 @@
 <?php
-
 namespace DB;
-
 class MySQLi {
 	private $connection;
 
@@ -15,8 +13,8 @@ class MySQLi {
 		if (!$mysqli->connect_errno) {
 			mysqli_report(MYSQLI_REPORT_ERROR);
 			$this->connection = $mysqli;
-			//			$this->connection->report_mode = MYSQLI_REPORT_ERROR;
-			$this->connection->set_charset('utf8');
+//			$this->connection->report_mode = MYSQLI_REPORT_ERROR;
+			$this->connection->set_charset('utf8mb4');
 			$this->connection->query("SET SESSION sql_mode = 'NO_ZERO_IN_DATE,NO_ENGINE_SUBSTITUTION'");
 		} else {
 			throw new \Exception('Error: Could not make a database link using ' . $username . '@' . $hostname . '!');
@@ -28,7 +26,7 @@ class MySQLi {
 
 		if (!$this->connection->errno) {
 			if ($query instanceof \mysqli_result) {
-				$data = array();
+				$data = [];
 
 				while ($row = $query->fetch_assoc()) {
 					$data[] = $row;
@@ -36,7 +34,7 @@ class MySQLi {
 
 				$result = new \stdClass();
 				$result->num_rows = $query->num_rows;
-				$result->row = isset($data[0]) ? $data[0] : array();
+				$result->row = isset($data[0]) ? $data[0] : [];
 				$result->rows = $data;
 
 				$query->close();
@@ -48,12 +46,12 @@ class MySQLi {
 				return true;
 			}
 		} else {
-			throw new \Exception('Error: ' . $this->connection->error . '<br />Error No: ' . $this->connection->errno . '<br />' . $sql);
+			throw new \Exception('Error: ' . $this->connection->error  . '<br />Error No: ' . $this->connection->errno . '<br />' . $sql);
 		}
 	}
 
 	public function escape($value) {
-		return $this->connection->real_escape_string(($value === null) ? '' : $value);
+		return $this->connection->real_escape_string(($value===null) ? '' : $value);
 	}
 
 	public function countAffected() {
@@ -73,9 +71,10 @@ class MySQLi {
 	}
 
 	/**
-	 * __destruct.
+	 * __destruct
 	 *
 	 * Closes the DB connection when this object is destroyed.
+	 *
 	 */
 	public function __destruct() {
 		if ($this->connection) {

@@ -1,5 +1,4 @@
 <?php
-
 namespace Session;
 
 final class DB {
@@ -53,7 +52,6 @@ final class DB {
 
 		if (mt_rand() / mt_getrandmax() < $gc_probability / $gc_divisor) {
 			$this->db->query("DELETE FROM `" . DB_PREFIX . "session` WHERE `expire` < '" . $this->db->escape(gmdate('Y-m-d H:i:s', time())) . "'");
-			$this->db->query("OPTIMIZE TABLE `" . DB_PREFIX . "session`");
 
 			return true;
 		}
