@@ -61,5 +61,5 @@ jobs:
         if: matrix.php == '8.3'
         run: |
           composer require --dev -w friendsofphp/php-cs-fixer v3.64.0
-          ./system/storage/vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php_cs --dry-run --diff --ansi || true
-          ./system/storage/vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php_cs --dry-run --format=checkstyle | cs2pr
+          ./system/storage/vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff --ansi || true
+          ./system/storage/vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --format=checkstyle | cs2pr

@@ -158,7 +158,7 @@ return $config
 		'normalize_index_brace'                         => true,
 		'not_operator_with_space'                       => false,
 		'object_operator_without_whitespace'            => true,
-		'operator_linebreak'                            => array('only_booleans' => true),
+		'operator_linebreak'                            => array('only_booleans' => true, 'position' => 'end'),
 		'ordered_imports'                               => true,
 		'php_unit_fqcn_annotation'                      => true,
 		'php_unit_internal_class'                       => true,
@@ -230,7 +230,7 @@ return $config
 	->setFinder(PhpCsFixer\Finder::create()
 		->in(__DIR__)
 		->exclude(array(
-			__DIR__ . '/system/storage/vendor/', __DIR__ . '/tools/',
+			'system/storage', 'tools', 'image',
 		))
 		// ->append([
 		//     'file-to-include',
