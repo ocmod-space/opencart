@@ -11,12 +11,24 @@ parameters:
         - ./install/
         - ./system/
     excludePaths:
-        - ./system/storage/vendor/
-        - ./system/storage/cache/template/
-        - ./upload/system/storage/vendor/
-        - ./upload/system/storage/cache/template/
+        - ./system/storage/
     tmpDir: .cache
-    ignoreErrors:
-        - '#Class Event constructor invoked with 1 parameter, 4-5 required\.#'
-        - '#Constant [A-Z_]+ not found\.#'
-        - '#might not be defined\.#'
+    bootstrapFiles:
+        - tools/phpstan/constants.php
+    dynamicConstantNames:
+        DB_PREFIX: string
+        DB_DRIVER: string
+        DB_HOSTNAME: string
+        DB_USERNAME: string
+        DB_PASSWORD: string
+        DB_DATABASE: string
+        DB_PORT: int|string
+        DIR_CATALOG: string
+        HTTP_CATALOG: string
+        HTTPS_CATALOG: string
+        HTTPS_SERVER: string
+        OPENCART_SERVER: string
+        CACHE_PREFIX: string
+        CACHE_HOSTNAME: string
+        CACHE_PORT: int|string
+        DIR_OPENCART: string
