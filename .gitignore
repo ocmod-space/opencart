@@ -34,3 +34,5 @@ catalog/view/stylesheet/stylesheet.css
 /.php-cs-fixer.cache
 /tools
 .cache
+
+/version.json
