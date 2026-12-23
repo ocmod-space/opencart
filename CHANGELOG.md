@@ -1,5 +1,27 @@
 # Change log (3.x.x.x)
 
+## Unreleased — repository readiness
+### Changed
+- Aligned the CLI installer PHP minimum with PHP 8.1 and added Apache and Nginx guidance to block HTTP access to local Git metadata.
+- Added separate Composer dependency security auditing to GitHub Actions.
+- Rewrote the project documentation in English and Ukrainian and corrected current repository and license references.
+### Fixed
+- Removed the obsolete `psr/http-message` entry from `deleted.txt`; the package is present in the current locked dependency set.
+
+## 2026.12.23
+### Security
+- Updated Twig to 3.32.1 to address reported security vulnerabilities.
+### Added
+- Added a build identifier to the admin footer: deployments can provide `version.json` with the matching OpenCart version and source commit SHA.
+- Added and modernized PHPStan 2.x analysis for the admin, catalog and installer code.
+### Updated
+- Set PHP 8.1 as the minimum runtime in Composer, startup and installer checks; updated SCSSPHP to 2.x and Twig to 3.x while retaining the customized dependency set.
+- Integrated the flattened upstream OpenCart 3.x history and continued syncing upstream fixes through PHP 8.5 compatibility updates.
+### Fixed
+- Adapted the installer and upgrade migration for this customized distribution, including utf8mb4 handling and preservation of custom shipping tables.
+- Fixed SQL injection risk in `getZonesByGeoZones()`, an installer DOM warning and redundant installer charset statements.
+- Removed obsolete extension references and added permissions for the retained Fixer extension.
+
 ## 2025.10.09
 ### Fixed
  - [15074](https://github.com/opencart/opencart/pull/15074) - Fix model classes for `address_1`.

@@ -17,6 +17,11 @@ Options -Indexes
 # Deny from all
 </FilesMatch>
 
+# Block HTTP access to local Git metadata.
+<IfModule mod_rewrite.c>
+	RewriteRule (^|/)\.git(?:/|$) - [F,NC]
+</IfModule>
+
 # SEO URL Settings
 RewriteEngine On
 # If your opencart installation does not run in the main web folder make sure the following is set to the folder it does run in, i.e. / becomes /shop/

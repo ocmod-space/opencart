@@ -4,7 +4,7 @@
     "description": "OpenCart",
     "keywords": ["opencart", "ecommerce", "framework", "opensource"],
     "homepage": "http://www.opencart.com",
-    "license": "GPL-3.0+",
+    "license": "GPL-3.0-or-later",
     "config": {
         "vendor-dir": "./system/storage/vendor/",
         "platform": {

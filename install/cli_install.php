@@ -141,8 +141,8 @@ function install($options) {
 
 function check_requirements() {
 	$error = null;
-	if (phpversion() < '7.3') {
-		$error = 'Warning: You need to use PHP7.3+ or above for OpenCart to work!';
+	if (version_compare(PHP_VERSION, '8.1.0', '<')) {
+		$error = 'Warning: You need to use PHP 8.1 or above for OpenCart to work!';
 	}
 
 	if (!ini_get('file_uploads')) {

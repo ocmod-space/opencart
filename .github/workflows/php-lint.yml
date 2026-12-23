@@ -19,6 +19,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  composer-audit:
+    name: Composer security audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+          coverage: none
+
+      - name: Audit locked dependencies
+        run: composer audit --locked --no-interaction
+
   lint:
     name: PHP Lint (${{ matrix.php }})
     runs-on: ubuntu-latest
