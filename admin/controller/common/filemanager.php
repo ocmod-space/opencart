@@ -343,15 +343,15 @@ class ControllerCommonFileManager extends Controller {
 			if (is_dir($directory . '/' . $folder)) {
 				$json['error'] = $this->language->get('error_exists');
 			}
-		}
 
-		if (!isset($json['error'])) {
-			mkdir($directory . '/' . $folder, 0777);
-			chmod($directory . '/' . $folder, 0777);
+			if (!isset($json['error'])) {
+				mkdir($directory . '/' . $folder, 0777);
+				chmod($directory . '/' . $folder, 0777);
 
-			@touch($directory . '/' . $folder . '/' . 'index.html');
+				@touch($directory . '/' . $folder . '/' . 'index.html');
 
-			$json['success'] = $this->language->get('text_directory');
+				$json['success'] = $this->language->get('text_directory');
+			}
 		}
 
 		$this->response->addHeader('Content-Type: application/json');

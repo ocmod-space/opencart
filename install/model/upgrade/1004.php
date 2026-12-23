@@ -88,6 +88,8 @@ class ModelUpgrade1004 extends Model {
 		// Update some new default settings
 		$query = $this->db->query("SELECT * FROM `" . DB_PREFIX . "setting` WHERE `store_id` = '0'");
 
+		$settings = array();
+
 		foreach ($query->rows as $setting) {
 			if (!$setting['serialized']) {
 				$settings[$setting['key']] = $setting['value'];
@@ -117,7 +119,7 @@ class ModelUpgrade1004 extends Model {
 		$query = $this->db->query("SELECT * FROM `" . DB_PREFIX . "setting` WHERE `key` = 'config_meta_title'");
 
 		if (!$query->num_rows) {
-			$this->db->query("INSERT INTO `" . DB_PREFIX . "setting` SET `key` = 'config_meta_title', `value` = '" . $this->db->escape($settings['config_name']) . "', `code` = 'config', `serialized` = '0', `store_id` = 0");
+			$this->db->query("INSERT INTO `" . DB_PREFIX . "setting` SET `key` = 'config_meta_title', `value` = '" . $this->db->escape($settings['config_name'] ?? '') . "', `code` = 'config', `serialized` = '0', `store_id` = 0");
 		}
 
 		// Convert 1.5.x core module format to 2.x (core modules only)

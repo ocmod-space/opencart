@@ -236,6 +236,7 @@ class Image {
 				break;
 
 			case 'bottomright':
+			default:
 				$watermark_pos_x = $this->width - $watermark->getWidth();
 				$watermark_pos_y = $this->height - $watermark->getHeight();
 

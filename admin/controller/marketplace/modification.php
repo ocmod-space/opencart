@@ -185,6 +185,8 @@ class ControllerMarketplaceModification extends Controller {
 							if ($files) {
 								foreach ($files as $file) {
 									// Get the key to be used for the modification cache filename.
+									$key = null;
+
 									if (substr($file, 0, strlen(DIR_CATALOG)) == DIR_CATALOG) {
 										$key = 'catalog/' . substr($file, strlen(DIR_CATALOG));
 									}
@@ -195,6 +197,11 @@ class ControllerMarketplaceModification extends Controller {
 
 									if (substr($file, 0, strlen(DIR_SYSTEM)) == DIR_SYSTEM) {
 										$key = 'system/' . substr($file, strlen(DIR_SYSTEM));
+									}
+
+									if ($key === null) {
+										$log[] = 'FILE: (skipped, unknown path) ' . $file;
+										continue;
 									}
 
 									// If file contents is not already in the modification array we need to load it.

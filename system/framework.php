@@ -5,6 +5,7 @@ $registry = new Registry();
 // Config
 $config = new Config();
 $config->load('default');
+/** @var string $application_config */
 $config->load($application_config);
 $registry->set('config', $config);
 
